@@ -4,7 +4,7 @@ Unidad: equipo-partido de temporada regular.
 Modelo: win ~ z(métrica) + controles + efectos fijos de equipo-temporada.
   - Los EF de equipo-temporada absorben plantilla, entrenador y talento: cada equipo se compara
     solo consigo mismo. Es la respuesta al sesgo "concentración = tener una estrella" de P1.
-  - Controles: canastas convertidas y jugadores en la red (volumen), y porcentaje de victorias del
+  - Controles: canastas y triples convertidos, jugadores en la red (volumen), y porcentaje de victorias del
     rival en la temporada sin contar este partido (leave-one-out).
   - z(·): estandarizado dentro de cada equipo-temporada → el coeficiente es el cambio en la
     probabilidad de ganar cuando el equipo juega 1 DE "por encima de su propia media".
@@ -37,7 +37,9 @@ METRICS = ["top1_creator_share", "top1_finisher_share", "gini_out_strength", "gi
 # made_fg (no total_ast): fija CUÁNTO anotó el equipo y deja variar CÓMO se repartieron las canastas.
 # Con total_ast como control, más proporción asistida implica mecánicamente menos canastas
 # (made_fg = total_ast / share) y el coeficiente sale artificialmente negativo.
-CONTROLS = ["made_fg", "n_nodes", "opp_win_pct_loo"]
+# made_3pt: las canastas asistidas son más a menudo triples; sin este control parte del efecto
+# de "mover el balón" sería simplemente el valor del tiro (3 vs 2 puntos).
+CONTROLS = ["made_fg", "made_3pt", "n_nodes", "opp_win_pct_loo"]
 MIN_GAMES = 20  # equipo-temporadas con menos partidos se descartan (EF poco informativos)
 GAME_KEY_NAMES = [n for n, _ in GAME_KEYS]
 
@@ -57,6 +59,7 @@ def build_game_table(spark, q1q3: bool) -> pd.DataFrame:
     share = made.groupBy("game_id", "team_id").agg(
         F.avg(F.col("is_assisted").cast("double")).alias("assisted_fg_share"),
         F.count("*").alias("made_fg"),
+        F.sum((F.col("points") == 3).cast("int")).alias("made_3pt"),
     )
     tg = spark.read.parquet(str(SILVER_DIR / "team_game")).where("season_type = 'regular' AND qa_two_teams")
     season_rec = tg.groupBy("season", "team_id").agg(
