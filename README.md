@@ -35,11 +35,30 @@ Abre [notebooks/01_pipeline_colab.ipynb](notebooks/01_pipeline_colab.ipynb) en C
 3. ejecuta bronze → silver → quality → gold;
 4. muestra el reporte de calidad y el caso GSW vs. CLE 2016-17.
 
-## Ejecutar en local
+## Ejecutar en Windows con WSL (probado)
 
-Requisitos: Python 3.10+, **Java 17 o 21** (Spark/Hadoop no funcionan con Java 24).
-En Windows además hace falta `winutils.exe` + `HADOOP_HOME` para escribir Parquet,
-o usar WSL/Docker.
+Spark en Windows nativo necesita `winutils.exe` para escribir Parquet; en WSL no.
+Desde PowerShell, en la carpeta del repo:
+
+```powershell
+wsl -d Ubuntu -- bash scripts/setup_wsl.sh
+```
+
+Esto instala, sin `sudo`, Java 21 en `~/opt/jdk-21` y un venv en `~/venvs/nba`. Luego:
+
+```powershell
+wsl -d Ubuntu -- bash scripts/wsl.sh python scripts/download_data.py --seasons 2016
+wsl -d Ubuntu -- bash scripts/wsl.sh python scripts/run_pipeline.py --seasons 2016
+wsl -d Ubuntu -- bash scripts/wsl.sh python -m pytest -q
+```
+
+`scripts/wsl.sh` fija `JAVA_HOME`, activa el venv y guarda los datos en `~/nba-data`
+(disco Linux, mucho más rápido que `/mnt/c`). Referencia 2016-17 (regular + playoffs,
+~600k eventos): el pipeline completo tarda ~50 s en 12 núcleos.
+
+## Ejecutar en Linux / macOS
+
+Requisitos: Python 3.10+ y **Java 17 o 21** (Spark/Hadoop no funcionan con Java 24).
 
 ```bash
 pip install -r requirements.txt
