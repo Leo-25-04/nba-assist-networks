@@ -82,14 +82,26 @@ def made_shots(events: DataFrame) -> DataFrame:
 
 
 def _final_scores(events: DataFrame) -> DataFrame:
-    """Marcador final oficial: último SCORE no nulo del partido ("A - B"), como par (bajo, alto)."""
-    parts = F.split(F.regexp_replace("final_score", r"\s", ""), "-")
+    """Marcador final oficial ("A - B") como par (bajo, alto).
+
+    No se usa "el último SCORE": en algunos partidos los eventos vienen desordenados entre
+    periodos (p. ej. 0049600063). Como el marcador nunca baja, el final es el SCORE con
+    mayor total de puntos, independiente del orden.
+    """
+    parts = F.split(F.regexp_replace("score", r"\s", ""), "-")
     a, b = parts[0].cast("int"), parts[1].cast("int")
     return (
         events.where(F.col("score").isNotNull())
+        .select("game_id", "score", F.least(a, b).alias("low"), F.greatest(a, b).alias("high"))
+        .where(F.col("low").isNotNull() & F.col("high").isNotNull())
         .groupBy("game_id")
-        .agg(F.max_by("score", F.struct("period", "eventnum")).alias("final_score"))
-        .select("game_id", "final_score", F.least(a, b).alias("final_low"), F.greatest(a, b).alias("final_high"))
+        .agg(F.max_by(F.struct("score", "low", "high"), F.col("low") + F.col("high")).alias("f"))
+        .select(
+            "game_id",
+            F.col("f.score").alias("final_score"),
+            F.col("f.low").alias("final_low"),
+            F.col("f.high").alias("final_high"),
+        )
     )
 
 

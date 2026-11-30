@@ -101,24 +101,40 @@ Por temporada y tipo de temporada:
   con el marcador final (`SCORE`) de cada partido. Se reporta el porcentaje de partidos que cuadran.
 - **Conciliación externa (opcional):** asistencias reconstruidas vs. asistencias del box score oficial.
 
-### Primeros hallazgos (temporada 2016-17, validación inicial)
+### Resultados de calidad: histórico completo 1996-97 → 2024-25
 
-| Indicador | Regular | Playoffs |
-|---|---|---|
-| Eventos crudos | 567,447 | 36,148 |
-| Partidos | 1,230 | 79 |
-| Filas duplicadas exactas eliminadas | 82 (50 son canastas) | 6 |
-| Canastas convertidas | 96,061 | 6,086 |
-| Proporción de canastas asistidas | 57.9% | 57.5% |
-| Partidos cuyo marcador reconstruido cuadra con `SCORE` | 99.92% | 100% |
+| Indicador | Valor |
+|---|---|
+| Fuentes procesadas | 58 (29 temporadas regulares + 29 de playoffs) |
+| Volumen crudo | 2.7 GB de CSV; 16,699,012 eventos |
+| Partidos | 36,668 (el número cuadra con el calendario: 1,189 con 29 equipos, 725 en el cierre de 1998, 1,229 en 2012-13) |
+| Canastas convertidas | 2,772,776 |
+| Filas duplicadas exactas eliminadas | 707, todas desde 2014-15 (en 2016-17, 50 de las 82 son canastas) |
+| Asistencias entre equipos distintos / contradicciones texto-ID | 0 / 0 |
+| **Partidos cuyos puntos reconstruidos cuadran con el marcador oficial** | **36,668 de 36,668 (100%)** |
+| Tiempo del pipeline completo (WSL, 12 núcleos) | ~3.5 min (bronze 57 s, silver 53 s, gold 108 s) |
 
-- **TL con descripción incompleta:** algunos tiros libres llegan como "Free Throw 2 of 2", sin "MISS"
-  ni "(N PTS)". Si se cuentan como convertidos, 9 partidos dejan de cuadrar. La regla correcta es
-  que un TL está convertido solo si trae "(N PTS)".
-- **`SCORE` no siempre es fiable:** en 0021600525 (TOR-SAS) el último `SCORE` no coincide con los
-  eventos. Por eso la reconstrucción desde los eventos es la fuente principal y `SCORE` sirve como control.
-- **Control de cordura:** las asistencias y los récords reconstruidos coinciden con los oficiales
-  (GSW: 2,491 asistencias = 30.4 por partido; 67-15).
+Problemas encontrados y cómo se resolvieron (cada uno subió la conciliación):
+
+1. **TL con descripción incompleta:** algunos tiros libres llegan como "Free Throw 2 of 2", sin "MISS"
+   ni "(N PTS)". Un TL cuenta como convertido solo si trae "(N PTS)".
+2. **Duplicados exactos** con el mismo (`GAME_ID`, `EVENTNUM`): sin eliminarlos inflan puntos y asistencias.
+3. **Eventos desordenados entre periodos** (p. ej. 0049600063): "el último `SCORE`" no es el marcador
+   final. Como el marcador nunca baja, el final es el `SCORE` con mayor total. Con esto la
+   conciliación pasó de ~99.3% a 100%.
+
+**Control de cordura:** las asistencias y los récords reconstruidos coinciden con los oficiales
+(GSW 2016-17: 2,491 asistencias = 30.4 por partido; 67-15).
+
+### Primer vistazo exploratorio (`scripts/first_look.py`)
+
+- **P3 (tendencia):** la mediana de la proporción del creador principal bajó de ~0.29 (1996) a ~0.20
+  (2024), y la proporción de canastas asistidas subió a ~63% en 2023-24. Las redes son hoy más repartidas.
+- **P1 (preliminar, n = 862 equipo-temporadas, efectos fijos de temporada):** la concentración se
+  asocia **positivamente** con ganar (+1 DE en la proporción del top-1 ≈ +3.4 puntos de porcentaje
+  de victorias, controlando por el tamaño de la red). **H1 se refuta en esta primera lectura.**
+- **Sesgo a tratar:** tener un creador dominante es un indicador de tener una estrella (talento).
+  P2 lo controla comparando partidos del mismo equipo en la misma temporada, con la misma plantilla.
 
 ## 7. Análisis
 

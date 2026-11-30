@@ -51,6 +51,8 @@ def events(spark):
         row(5, 3, "MISS Thompson Free Throw 2 of 2", None, None, "202691", GSW, "GSW"),
         # TL con descripción incompleta (caso real 0021600026): no suma puntos
         row(6, 3, None, "Free Throw 2 of 2", None, "2544", CLE, "CLE"),
+        # Evento fuera de orden: un SCORE antiguo con EVENTNUM mayor no debe tomarse como final
+        row(7, 6, "Curry personal foul", None, "0 - 3", "201939", GSW, "GSW"),
     ]
     # Bronze guarda todo como string (season es int por la partición).
     schema = ", ".join(f"{c} {'int' if c == 'season' else 'string'}" for c in COLS)
@@ -59,7 +61,7 @@ def events(spark):
 
 
 def test_dedup(events):
-    assert events.count() == 6
+    assert events.count() == 7
     assert events.first()["game_id"] == "0021600001"
 
 
