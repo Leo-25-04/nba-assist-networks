@@ -136,6 +136,44 @@ Problemas encontrados y cómo se resolvieron (cada uno subió la conciliación):
 - **Sesgo a tratar:** tener un creador dominante es un indicador de tener una estrella (talento).
   P2 lo controla comparando partidos del mismo equipo en la misma temporada, con la misma plantilla.
 
+### P2: nivel partido, dentro del mismo equipo-temporada (`scripts/p2_game_level.py`)
+
+**Diseño:** 68,626 equipo-partidos de temporada regular (862 equipo-temporadas con ≥ 20 partidos).
+Modelo de probabilidad lineal: victoria ~ z(métrica) + canastas convertidas + jugadores en la red
++ porcentaje de victorias del rival (sin contar este partido) + **EF de equipo-temporada**.
+Errores agrupados por equipo-temporada. Las métricas se estandarizan dentro de cada equipo-temporada.
+
+| Métrica (+1 DE sobre la media del propio equipo) | Δ P(ganar), partido completo | Δ P(ganar), cuartos 1–3 |
+|---|---|---|
+| Proporción del top-1 creador | +0.1 pp (n.s.) | +0.2 pp (n.s.) |
+| Gini de creación (salida) | +0.2 pp (n.s.) | +0.2 pp (n.s.) |
+| Proporción del top-1 finalizador | **−1.4 pp** | **−1.1 pp** |
+| Gini de finalización (entrada) | **−1.2 pp** | **−0.9 pp** |
+| Proporción de canastas asistidas | **+5.0 pp** | **+3.3 pp** |
+| Densidad | **+4.2 pp** | **+2.9 pp** |
+| Reciprocidad | **+1.7 pp** | **+1.4 pp** |
+| Entropía de aristas | −1.2 pp | −0.9 pp |
+
+(Valores en negrita: p < 0.001. Intervalos y efecto sobre el margen en `reports/p2_game_level.csv`.)
+
+**Lectura:**
+1. **La concentración del creador no importa dentro del equipo.** El efecto positivo de P1 refleja
+   diferencias *entre* equipos (tener una estrella creadora), no un efecto de la estructura.
+2. **Repartir la finalización y mover el balón sí se asocian a ganar**, con las mismas canastas
+   convertidas y el mismo rival.
+3. **No es "garbage time":** con las redes de los cuartos 1–3 los signos se mantienen, algo atenuados.
+4. **Robustez:** un logit condicional (`--clogit`, ~35 min) da los mismos signos en la especificación inicial.
+
+**Errores de diseño corregidos:** la primera versión controlaba por asistencias totales. Con ese control,
+más proporción asistida implica mecánicamente menos canastas y el coeficiente salía en −14 pp (artefacto).
+El control correcto es el número de canastas convertidas.
+
+**Limitaciones:**
+- **Valor del tiro:** las canastas asistidas son más a menudo triples. Parte del efecto de "asistidas"
+  puede ser el valor del tiro; falta controlar por triples convertidos.
+- **Causalidad inversa por el guion del partido:** ir ganando puede cambiar cómo se juega. Son
+  asociaciones, no efectos causales.
+
 ## 7. Análisis
 
 - **P1:** correlaciones y regresión del porcentaje de victorias sobre las métricas, con efectos
