@@ -1,0 +1,18 @@
+# Datos (se regeneran con los scripts)
+data/
+!data/.gitkeep
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Entorno
+.env
+.kaggle/
