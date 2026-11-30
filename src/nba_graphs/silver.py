@@ -96,7 +96,9 @@ def _final_scores(events: DataFrame) -> DataFrame:
 def team_game(events: DataFrame) -> DataFrame:
     """Una fila por equipo-partido con puntos reconstruidos, rival, victoria y flag de conciliación."""
     is_fg = F.col("event_type") == EVT_MADE_FG
-    is_ft_made = (F.col("event_type") == EVT_FREE_THROW) & ~F.col("description").contains("MISS")
+    # Un TL convertido siempre trae "(N PTS)". No basta con "no dice MISS": en los datos reales
+    # hay TL con descripción incompleta ("Free Throw 2 of 2") que no sumaron puntos.
+    is_ft_made = (F.col("event_type") == EVT_FREE_THROW) & F.col("description").contains(" PTS)")
     pts = F.when(is_fg & F.col("description").contains("3PT"), 3).when(is_fg, 2).when(is_ft_made, 1).otherwise(0)
 
     per_team = (

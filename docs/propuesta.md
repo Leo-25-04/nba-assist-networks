@@ -101,6 +101,25 @@ Por temporada y tipo de temporada:
   con el marcador final (`SCORE`) de cada partido. Se reporta el porcentaje de partidos que cuadran.
 - **Conciliación externa (opcional):** asistencias reconstruidas vs. asistencias del box score oficial.
 
+### Primeros hallazgos (temporada 2016-17, validación inicial)
+
+| Indicador | Regular | Playoffs |
+|---|---|---|
+| Eventos crudos | 567,447 | 36,148 |
+| Partidos | 1,230 | 79 |
+| Filas duplicadas exactas eliminadas | 82 (50 son canastas) | 6 |
+| Canastas convertidas | 96,061 | 6,086 |
+| Proporción de canastas asistidas | 57.9% | 57.5% |
+| Partidos cuyo marcador reconstruido cuadra con `SCORE` | 99.92% | 100% |
+
+- **TL con descripción incompleta:** algunos tiros libres llegan como "Free Throw 2 of 2", sin "MISS"
+  ni "(N PTS)". Si se cuentan como convertidos, 9 partidos dejan de cuadrar. La regla correcta es
+  que un TL está convertido solo si trae "(N PTS)".
+- **`SCORE` no siempre es fiable:** en 0021600525 (TOR-SAS) el último `SCORE` no coincide con los
+  eventos. Por eso la reconstrucción desde los eventos es la fuente principal y `SCORE` sirve como control.
+- **Control de cordura:** las asistencias y los récords reconstruidos coinciden con los oficiales
+  (GSW: 2,491 asistencias = 30.4 por partido; 67-15).
+
 ## 7. Análisis
 
 - **P1:** correlaciones y regresión del porcentaje de victorias sobre las métricas, con efectos
