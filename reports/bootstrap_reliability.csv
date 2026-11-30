@@ -1,0 +1,9 @@
+metric,teams_seasons,between_sd,mean_se,reliability
+top1_creator_share,862.0,0.0682,0.0143,0.9532
+edge_entropy_norm,862.0,0.0282,0.0072,0.9327
+gini_out_strength,862.0,0.0662,0.0168,0.9325
+density,862.0,0.1015,0.0289,0.9094
+gini_in_strength,862.0,0.0594,0.0183,0.8996
+top1_finisher_share,862.0,0.0318,0.0104,0.8883
+max_pagerank,862.0,0.0207,0.0086,0.821
+reciprocity,862.0,0.0455,0.0235,0.7271

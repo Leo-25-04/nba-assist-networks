@@ -175,6 +175,50 @@ El control correcto es el número de canastas convertidas.
 - **Causalidad inversa por el guion del partido:** ir ganando puede cambiar cómo se juega. Son
   asociaciones, no efectos causales.
 
+### Incertidumbre: bootstrap por partidos (`scripts/bootstrap.py`)
+
+Para cada una de las 862 equipo-temporadas se remuestrean sus partidos con reemplazo (B = 300)
+y se recalculan las métricas: **258,600 redes**, calculadas en paralelo con `applyInPandas`.
+
+**Fiabilidad** de cada métrica (qué parte de las diferencias entre equipos de una misma temporada
+es señal y no ruido de muestreo: 1 − media(SE²) / var):
+
+| Métrica | Fiabilidad |
+|---|---|
+| Proporción del top-1 creador | 0.95 |
+| Entropía de aristas / Gini de creación | 0.93 |
+| Densidad | 0.91 |
+| Gini de finalización | 0.90 |
+| Proporción del top-1 finalizador | 0.89 |
+| PageRank máximo | 0.82 |
+| Reciprocidad | 0.73 |
+
+Las diferencias entre equipos son señal, no ruido. La reciprocidad es la métrica más ruidosa.
+
+### Caso ilustrativo: Warriors vs. Cavaliers 2016-17 (B = 2,000)
+
+| Métrica | GSW | CLE | Diferencia (IC 95%) |
+|---|---|---|---|
+| Proporción del top-1 creador | 21.4% | 34.8% | **−13.4 pp** (−16.3, −9.3) |
+| Gini de creación | 0.57 | 0.64 | **−0.07** (−0.10, −0.01) |
+| Entropía de aristas | 0.85 | 0.81 | **+0.04** (+0.01, +0.06) |
+| Reciprocidad | 0.89 | 0.83 | **+0.06** (+0.02, +0.16) |
+| Proporción del top-1 finalizador | 21.6% | 15.0% | **+6.6 pp** (+3.6, +8.7) |
+| Densidad | 0.67 | 0.60 | +0.07 (−0.06, +0.13), n.s. |
+
+**Lectura:** la creación de GSW estaba repartida (Green 21%; GSW es el 9º equipo más repartido
+de 30) y la de CLE dependía de LeBron James (35%; 5º más concentrado). Pero GSW concentraba
+*más* la finalización: las asistencias convergían en Curry y Durant. "Distribuido" no es una sola
+dimensión, porque creación y finalización se reparten de forma distinta.
+
+### Figuras (`scripts/make_figures.py` → `reports/figures/`)
+
+1. `fig1_tendencia_historica.png`: P3, evolución 1996–2025 (mediana y rango intercuartílico).
+2. `fig2_p1_concentracion_vs_victorias.png`: P1, 862 equipo-temporadas con GSW/CLE destacados.
+3. `fig3_p2_efectos_por_partido.png`: P2, efectos con IC 95% (partido completo vs. cuartos 1–3).
+4. `fig4_redes_gsw_cle_2016.png`: las dos redes del caso ilustrativo.
+5. `fig5_bootstrap_2016.png`: los 30 equipos de 2016-17 con IC bootstrap.
+
 ## 7. Análisis
 
 - **P1:** correlaciones y regresión del porcentaje de victorias sobre las métricas, con efectos

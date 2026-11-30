@@ -56,6 +56,15 @@ wsl -d Ubuntu -- bash scripts/wsl.sh python -m pytest -q
 (disco Linux, mucho más rápido que `/mnt/c`). Referencia 2016-17 (regular + playoffs,
 ~600k eventos): el pipeline completo tarda ~50 s en 12 núcleos.
 
+### Análisis (después del pipeline)
+
+```powershell
+wsl -d Ubuntu -- bash scripts/wsl.sh python scripts/first_look.py        # P1 y P3 (segundos)
+wsl -d Ubuntu -- bash scripts/wsl.sh python scripts/p2_game_level.py     # P2 (~2 min; --clogit añade ~35 min)
+wsl -d Ubuntu -- bash scripts/wsl.sh python scripts/bootstrap.py         # bootstrap B=300 (~45 min)
+wsl -d Ubuntu -- bash scripts/wsl.sh python scripts/make_figures.py      # figuras en reports/figures/
+```
+
 ## Ejecutar en Linux / macOS
 
 Requisitos: Python 3.10+ y **Java 17 o 21** (Spark/Hadoop no funcionan con Java 24).
