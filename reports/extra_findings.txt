@@ -1,0 +1,28 @@
+== Equipos más heliocéntricos (proporción del top-1 creador, temporada regular) ==
+ season team_abbr           creator  top1_creator_share  win_pct
+   2008       NOH        Chris Paul               0.535    0.598
+   2007       NOH        Chris Paul               0.518    0.683
+   2016       OKC Russell Westbrook               0.488    0.573
+   2017       OKC Russell Westbrook               0.469    0.585
+   2009       PHX        Steve Nash               0.467    0.659
+   2001       CLE      Andre Miller               0.466    0.354
+   2010       NOH        Chris Paul               0.462    0.561
+   2011       PHX        Steve Nash               0.447    0.500
+   2004       PHX        Steve Nash               0.447    0.756
+   2015       OKC Russell Westbrook               0.443    0.671
+
+== Playoffs vs. temporada regular (mismo equipo-temporada, n = 453) ==
+top-1 creador: RS 0.271 -> PO 0.322 | diferencia media +0.051 | equipos que concentran más en playoffs: 78%
+
+== Duplas pasador -> anotador con más asistencias (temporada regular, desde 1996-97) ==
+                              pareja  ast  seasons  first  last
+        John Stockton -> Karl Malone 1572        7   1996  2002
+           Tony Parker -> Tim Duncan 1533       15   2001  2015
+   Russell Westbrook -> Kevin Durant 1465        8   2008  2015
+      Stephen Curry -> Klay Thompson 1176       11   2011  2023
+     Draymond Green -> Stephen Curry 1173       13   2012  2024
+         Chris Paul -> Blake Griffin 1157        6   2011  2016
+     Steve Nash -> Amar'e Stoudemire 1155        5   2004  2009
+           Mike Conley -> Marc Gasol 1121       11   2008  2018
+            Chris Paul -> David West 1120        6   2005  2010
+Chauncey Billups -> Richard Hamilton  934        7   2002  2008
