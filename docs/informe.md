@@ -174,7 +174,7 @@ equipo-partido y otro por equipo-temporada.
 
 ### 6.1 P3: la liga se volvió más repartida
 
-![Tendencia histórica](../reports/figures/fig1_tendencia_historica.png)
+![Figura 1. Evolución de la proporción del creador principal y de las canastas asistidas, 1996-97 → 2024-25 (mediana y percentiles 25–75).](../reports/figures/fig1_tendencia_historica.png)
 
 - La mediana de la proporción del creador principal bajó del **29%** (1996-97) al **20%** (2024-25).
 - La proporción de canastas asistidas tiene forma de U: ~61% a finales de los 90, mínimo de ~56%
@@ -182,7 +182,7 @@ equipo-partido y otro por equipo-temporada.
 
 ### 6.2 P1: entre equipos, la concentración se asocia a ganar
 
-![P1](../reports/figures/fig2_p1_concentracion_vs_victorias.png)
+![Figura 2. Concentración del creador principal frente al porcentaje de victorias en 862 equipo-temporadas.](../reports/figures/fig2_p1_concentracion_vs_victorias.png)
 
 Controlando por temporada y por tamaño de la red, +1 DE en la proporción del top-1 creador se asocia
 a **+3.4 puntos porcentuales** de victorias. El número de jugadores en la red correlaciona −0.27 con
@@ -193,7 +193,7 @@ tener una estrella, es decir, de talento. P2 separa ambos efectos.
 
 ### 6.3 P2: dentro del mismo equipo, mover el balón sí, concentrar la creación no
 
-![P2](../reports/figures/fig3_p2_efectos_por_partido.png)
+![Figura 3. Efecto de cada métrica sobre la probabilidad de ganar dentro del mismo equipo-temporada (IC 95%).](../reports/figures/fig3_p2_efectos_por_partido.png)
 
 | Métrica (+1 DE sobre la media del propio equipo) | Δ P(ganar) | IC 95% | Cuartos 1–3 |
 |---|---|---|---|
@@ -234,9 +234,9 @@ Las diferencias entre equipos son señal y no ruido de muestreo. La reciprocidad
 
 ### 6.5 Caso ilustrativo: Warriors vs. Cavaliers 2016-17
 
-![Redes](../reports/figures/fig4_redes_gsw_cle_2016.png)
+![Figura 4. Redes de asistencias de Warriors y Cavaliers, temporada regular 2016-17.](../reports/figures/fig4_redes_gsw_cle_2016.png)
 
-![Bootstrap 2016-17](../reports/figures/fig5_bootstrap_2016.png)
+![Figura 5. Proporción del creador principal de los 30 equipos de 2016-17 con IC 95% bootstrap.](../reports/figures/fig5_bootstrap_2016.png)
 
 | Métrica | GSW | CLE | Diferencia (IC 95%, B = 2,000) |
 |---|---|---|---|

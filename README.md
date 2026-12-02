@@ -4,7 +4,7 @@ Reconstruye, valida y mide **decenas de miles de redes de asistencias** (pasador
 a partir del play-by-play de la NBA 1996-97 → 2024-25, para estudiar si la estructura
 de la red se asocia al éxito de los equipos.
 
-- **Informe final:** [docs/informe.md](docs/informe.md)
+- **Informe final:** [docs/informe.md](docs/informe.md) · [PDF](docs/informe.pdf) (regenerar con `bash scripts/build_pdf.sh`)
 - Propuesta y bitácora de decisiones: [docs/propuesta.md](docs/propuesta.md)
 
 ## Arquitectura

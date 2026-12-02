@@ -16,3 +16,4 @@ venv/
 # Entorno
 .env
 .kaggle/
+docs/pdf/informe.html
