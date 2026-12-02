@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Quién reparte el juego? Redes de asistencias NBA</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/deck.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 · PORTADA ========================================================= -->
+<section class="slide dark" id="s-cover" data-title="Portada">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Proyecto de Big Data</span></div>
+  <div style="position:absolute;left:120px;top:236px;width:900px">
+    <p class="kicker rv">PySpark · 29 temporadas · 36,668 partidos</p>
+    <h1 class="display rv" style="margin-top:40px">¿Quién reparte <em>el&nbsp;juego?</em></h1>
+    <p class="lede rv" style="margin-top:48px;max-width:780px">Convertimos cada canasta asistida de la NBA desde 1996 en una red de pases para responder una pregunta simple: <strong>¿repartir el balón ayuda a ganar?</strong></p>
+  </div>
+  <p class="label rv" style="position:absolute;left:120px;bottom:104px;color:var(--night-muted)">[Nombre del autor] · Curso de Big Data · Diciembre de 2026</p>
+  <div id="cover-net" style="position:absolute;left:1040px;top:150px;width:760px;height:780px"></div>
+  <div class="source"><span></span><span>Fig. 01 — Red real de los Golden State Warriors, temporada regular 2016-17. Cada punto en movimiento es una asistencia.</span></div>
+  <aside class="notes">Bienvenida. Cada vez que un jugador da el pase y su compañero anota, hay una asistencia. Si dibujamos todas las asistencias de una temporada, obtenemos una red. A la derecha, la red real de los Warriors 2016-17: el círculo naranja es Draymond Green, quien más asistencias dio. Vamos a responder si la forma de esa red se asocia a ganar.</aside>
+</section>
+
+<!-- 02 · LA PREGUNTA ===================================================== -->
+<section class="slide" id="s-question" data-title="La pregunta">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>La pregunta</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 01 — La pregunta</p>
+    <h2 class="headline rv">¿Depender de una estrella <em>o repartir el balón?</em></h2>
+  </div>
+  <div style="position:absolute;left:120px;top:318px;width:800px">
+    <div id="court-a" class="rv" style="height:430px"></div>
+    <p class="label rv" style="margin-top:26px">Modelo A · Heliocéntrico</p>
+    <p class="rv" style="font:italic 400 38px/1.2 var(--serif);margin-top:8px">Casi todo pasa por un creador.</p>
+    <p class="body rv" style="margin-top:10px">Chris Paul generó el <strong class="leather">53.5%</strong> de las asistencias de los Hornets 2008-09.</p>
+  </div>
+  <div style="position:absolute;left:1000px;top:318px;width:800px">
+    <div id="court-b" class="rv" style="height:430px"></div>
+    <p class="label rv" style="margin-top:26px">Modelo B · Coral</p>
+    <p class="rv" style="font:italic 400 38px/1.2 var(--serif);margin-top:8px">Muchos crean para muchos.</p>
+    <p class="body rv" style="margin-top:10px">En los Warriors 2016-17, quien más asistió, Draymond Green, dio solo el <strong class="slate">21.4%</strong>.</p>
+  </div>
+  <div class="source"><span>Diagramas ilustrativos sobre media cancha · porcentajes reales del proyecto</span><span class="pgnum"></span></div>
+  <aside class="notes">Hay dos formas extremas de jugar. A la izquierda, un equipo heliocéntrico: el balón gira alrededor de un solo creador. A la derecha, un equipo coral: todos asisten a todos. Los diagramas son ilustrativos, pero los ejemplos son reales: Chris Paul llegó a generar más de la mitad de las asistencias de su equipo. La pregunta del proyecto es cuál de las dos formas se asocia más con ganar.</aside>
+</section>
+
+<!-- 03 · LA FLECHA ======================================================= -->
+<section class="slide" id="s-arrow" data-title="Cada canasta es una flecha">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>La unidad de análisis</span></div>
+  <div style="position:absolute;left:120px;top:128px;width:580px">
+    <p class="kicker rv">§ 02 — La unidad de análisis</p>
+    <h2 class="headline rv" style="margin-top:18px">Cada canasta asistida <em>es una flecha</em></h2>
+    <ol class="steps" style="list-style:none;margin-top:56px">
+      <li class="rv" style="border-top:1px solid var(--rule);padding:22px 0">
+        <p class="label leather">01 · Una jugada</p>
+        <p class="body" style="margin-top:8px">Curry pasa, Thompson anota: una flecha de Curry a Thompson.</p>
+      </li>
+      <li data-step="1" style="border-top:1px solid var(--rule);padding:22px 0">
+        <p class="label leather">02 · Una temporada</p>
+        <p class="body" style="margin-top:8px">En 2016-17 ocurrió <strong>131 veces</strong>: la flecha engrosa.</p>
+      </li>
+      <li data-step="2" style="border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:22px 0">
+        <p class="label leather">03 · Un equipo</p>
+        <p class="body" style="margin-top:8px">Sumamos todas las parejas: la red de los Warriors.</p>
+      </li>
+    </ol>
+  </div>
+  <div id="arrow-net" style="position:absolute;left:780px;top:150px;width:1020px;height:800px"></div>
+  <div class="source"><span>Círculo = jugador · flecha = asistencia · grosor = número de veces · datos reales, temporada regular 2016-17</span><span class="pgnum"></span></div>
+  <aside class="notes">Así se construye una red. Una jugada: Curry pasa y Thompson anota; eso es una flecha. Clic: en toda la temporada 2016-17, Curry asistió a Thompson 131 veces, así que la flecha es gruesa. Clic: si juntamos a todos los jugadores, obtenemos la red del equipo. Con esa red podemos medir, por ejemplo, cuánto depende el equipo de un solo creador.</aside>
+</section>
+
+<!-- 04 · LA ESCALA ======================================================= -->
+<section class="slide" id="s-scale" data-title="Los datos">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Los datos</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 03 — Los datos</p>
+    <h2 class="headline rv">Un problema de <em>datos masivos</em></h2>
+    <p class="lede rv">No miramos un partido: miramos todos. Cada fila es el mismo dato, cada vez más resumido.</p>
+  </div>
+  <div id="funnel" style="position:absolute;left:120px;top:420px;width:1240px;height:560px"></div>
+  <div style="position:absolute;left:1460px;top:420px;width:340px">
+    <p class="label rv" style="border-top:2px solid var(--ink);padding-top:16px">El volumen</p>
+    <div class="rv" style="margin-top:26px"><p class="num" style="font-size:64px;line-height:1">29</p><p class="body" style="font-size:26px">temporadas, 1996-97 a 2024-25</p></div>
+    <div class="rv" style="margin-top:26px"><p class="num" style="font-size:64px;line-height:1">36,668</p><p class="body" style="font-size:26px">partidos de temporada regular y playoffs</p></div>
+    <div class="rv" style="margin-top:26px"><p class="num" style="font-size:64px;line-height:1">2.7 GB</p><p class="body" style="font-size:26px">de CSV (226 MB comprimidos)</p></div>
+  </div>
+  <div class="source"><span>Fuente: play-by-play de stats.nba.com (réplica pública shufinskiy/nba_data) · barras en escala logarítmica</span><span class="pgnum"></span></div>
+  <aside class="notes">¿Por qué es un problema de Big Data? Porque no miramos un partido, miramos todos: 16.7 millones de registros jugada por jugada de 29 temporadas. De ahí salen 2.77 millones de canastas y 68,626 redes, una por equipo en cada partido, y 862 redes de temporada completa. Las barras están en escala logarítmica: cada paso resume el anterior.</aside>
+</section>
+
+<!-- 05 · EL PROCESO ====================================================== -->
+<section class="slide tint" id="s-process" data-title="Cómo funciona">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Cómo funciona</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 04 — Cómo funciona</p>
+    <h2 class="headline rv">Del dato crudo a la red, <em>en tres minutos y medio</em></h2>
+    <p class="lede rv">PySpark reparte el trabajo entre los 12 núcleos del portátil: muchas temporadas se procesan a la vez.</p>
+  </div>
+  <div id="process" style="position:absolute;left:120px;top:440px;width:1680px;height:540px"></div>
+  <div class="source"><span>Tiempos medidos sobre el histórico completo, 12 núcleos · la descarga se hace una sola vez y no se cronometra</span><span class="pgnum"></span></div>
+  <aside class="notes">El proceso en lenguaje simple. Primero descargamos los archivos públicos. Luego tres etapas: leer y guardar los 16.7 millones de filas en un formato rápido; limpiar y verificar, donde quitamos 707 duplicados y comprobamos que el marcador cuadre; y armar las redes y medirlas. Todo el recorrido tarda unos tres minutos y medio, porque PySpark reparte el trabajo entre los núcleos del equipo.</aside>
+</section>
+
+<!-- 06 · CONFIANZA ======================================================= -->
+<section class="slide" id="s-trust" data-title="Control de calidad">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Control de calidad</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 05 — Control de calidad</p>
+    <h2 class="headline rv">¿Podemos <em>creerle</em> a los datos?</h2>
+  </div>
+  <div style="position:absolute;left:120px;top:320px;width:960px">
+    <p class="num rv" style="font-size:120px;line-height:1">36,668 <span style="color:var(--muted);font-weight:400">/ 36,668</span></p>
+    <p class="body rv" style="margin-top:14px;max-width:900px">partidos en los que el marcador que reconstruimos sumando canasta por canasta coincide con el oficial.</p>
+    <div id="match-grid" class="rv" style="margin-top:44px;height:250px"></div>
+  </div>
+  <div style="position:absolute;left:1180px;top:320px;width:620px">
+    <p class="label rv" style="border-top:2px solid var(--ink);padding-top:16px">Fiabilidad de cada medida (0 a 1)</p>
+    <div id="reliability" class="rv" style="margin-top:12px;height:470px"></div>
+    <p class="body rv" style="font-size:24px;margin-top:6px">1 = el orden de los equipos no cambiaría si se sortearan otros partidos de la misma temporada.</p>
+  </div>
+  <div class="source"><span>Fiabilidad estimada con remuestreo (bootstrap) de partidos, 300 repeticiones por equipo-temporada</span><span class="pgnum"></span></div>
+  <aside class="notes">Antes de sacar conclusiones, comprobamos los datos. Reconstruimos el marcador de cada partido sumando canastas y tiros libres, y coincide con el oficial en el cien por ciento de los partidos: cada cuadro es una temporada, regular o playoffs. Eliminamos 707 registros duplicados, todos desde 2014-15. A la derecha, la fiabilidad de cada medida: la principal, el peso del creador, tiene 0.95; con otros partidos de la misma temporada, el orden de los equipos casi no cambia. La menos estable es la reciprocidad, 0.73.</aside>
+</section>
+
+<!-- 07 · TENDENCIA ======================================================= -->
+<section class="slide" id="s-trend" data-title="Hallazgo 1 · La liga">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Hallazgo 1 · La liga</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 06 — Hallazgo 1 · La liga</p>
+    <h2 class="headline rv">La liga reparte <em>cada vez más</em> el balón</h2>
+  </div>
+  <div id="trend" style="position:absolute;left:120px;top:290px;width:1680px;height:690px"></div>
+  <div class="source"><span>Promedio de los equipos, temporada regular · puntos: cada temporada · línea: media móvil de 3 temporadas</span><span class="pgnum"></span></div>
+  <aside class="notes">Primer hallazgo. A finales de los noventa, el mejor pasador de cada equipo daba en promedio el 29% de las asistencias; hoy da el 20%. La creación se ha repartido entre más jugadores. Abajo, la proporción de canastas asistidas: tocó fondo en 2008-09 con 56% y hoy está en su máximo, 63%. La liga juega hoy de forma más coral que hace 25 años.</aside>
+</section>
+
+<!-- 08 · HELIOCÉNTRICOS ================================================== -->
+<section class="slide" id="s-helio" data-title="Los extremos">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Los extremos</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 07 — Los extremos</p>
+    <h2 class="headline rv">Diez temporadas <em>en manos de un solo creador</em></h2>
+    <p class="lede rv">Concentrar no garantiza ganar: los Cavaliers de Andre Miller dependieron de él casi tanto como los Hornets de Chris Paul, y ganaron solo el 35% de sus partidos.</p>
+  </div>
+  <div id="helio" style="position:absolute;left:120px;top:400px;width:1680px;height:580px"></div>
+  <div class="source"><span>Parte de las asistencias del equipo que dio su creador principal · temporada regular, 1996-97 a 2024-25</span><span class="pgnum"></span></div>
+  <aside class="notes">Estos son los diez casos más extremos de juego heliocéntrico desde 1996. Chris Paul en los Hornets 2008-09 generó más de la mitad de las asistencias de su equipo; en un equipo típico, el mejor pasador genera una cuarta parte. Fíjense en la columna de victorias: los Cavaliers 2001-02 de Andre Miller dependieron casi igual de él y ganaron solo el 35% de sus partidos.</aside>
+</section>
+
+<!-- 09 · CASO GSW vs CLE ================================================= -->
+<section class="slide" id="s-case" data-title="Warriors vs. Cavaliers">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Caso de estudio</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 08 — Caso de estudio · Finalistas de 2017</p>
+    <h2 class="headline rv">Warriors y Cavaliers: <em>dos estilos opuestos</em></h2>
+  </div>
+  <div style="position:absolute;left:120px;top:292px;width:800px">
+    <p class="label rv"><span class="slate">Golden State Warriors</span> · 2016-17</p>
+    <div id="net-gsw" style="height:440px;margin-top:6px"></div>
+  </div>
+  <div style="position:absolute;left:1000px;top:292px;width:800px">
+    <p class="label rv"><span class="leather">Cleveland Cavaliers</span> · 2016-17</p>
+    <div id="net-cle" style="height:440px;margin-top:6px"></div>
+  </div>
+  <div id="case-ci" class="rv" style="position:absolute;left:120px;top:822px;width:1680px;height:170px"></div>
+  <div class="source"><span>Intervalos del 95% con 2,000 remuestreos de partidos · círculo naranja: creador principal de cada equipo</span><span class="pgnum"></span></div>
+  <aside class="notes">Los dos finalistas de 2017 jugaban de forma opuesta. Los Warriors repartían: su mayor creador, Draymond Green, dio el 21% de las asistencias, y Curry, Durant e Iguodala también creaban mucho. Los Cavaliers giraban en torno a LeBron James, con el 35%. Abajo, la diferencia con su intervalo: 13 puntos menos de peso del creador principal en los Warriors, y el intervalo no toca el cero, así que no es ruido. En cambio, los Warriors dependían más de un anotador, Klay Thompson.</aside>
+</section>
+
+<!-- 10 · ENTRE EQUIPOS =================================================== -->
+<section class="slide" id="s-between" data-title="Hallazgo 2 · Entre equipos">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Hallazgo 2 · Entre equipos</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 09 — Hallazgo 2 · Entre equipos</p>
+    <h2 class="headline rv">Entre equipos, concentrar parece ganar… <em>pero es el talento</em></h2>
+  </div>
+  <div id="deciles" style="position:absolute;left:120px;top:300px;width:1160px;height:680px"></div>
+  <div style="position:absolute;left:1380px;top:320px;width:420px">
+    <div class="note rv"><p class="label">Correlación entre equipos</p>
+      <p class="num leather" style="font-size:96px;line-height:1;margin-top:8px">+3.4 pp</p>
+      <p class="body" style="font-size:26px;margin-top:10px">de victorias por cada desviación estándar extra de concentración (862 equipo-temporadas).</p>
+    </div>
+    <div class="note rv" style="margin-top:44px"><p class="label">Pero cuidado</p>
+      <p class="body" style="font-size:26px">Quien concentra la creación suele tener a una gran estrella: aquí se mezclan estilo y talento. Por eso comparamos a cada equipo consigo mismo.</p>
+    </div>
+  </div>
+  <div class="source"><span>862 equipo-temporadas en 10 grupos iguales (≈86 cada uno), temporada regular · coeficiente con efectos de temporada</span><span class="pgnum"></span></div>
+  <aside class="notes">Si ordenamos los 862 equipos de la historia reciente por cuánto dependen de su mejor creador y los partimos en diez grupos, los más concentrados ganan más: 55% contra 42%. Pero un equipo que depende de un creador suele tener a un jugador como Chris Paul o LeBron James: se mezclan el estilo y el talento. Para separarlos, comparamos a cada equipo consigo mismo, partido a partido.</aside>
+</section>
+
+<!-- 11 · DENTRO DEL EQUIPO =============================================== -->
+<section class="slide" id="s-within" data-title="Hallazgo 3 · Mismo equipo">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Hallazgo 3 · Mismo equipo</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 10 — Hallazgo 3 · Mismo equipo, partido a partido</p>
+    <h2 class="headline rv">Dentro del mismo equipo, <em>compartir sí se asocia a ganar</em></h2>
+  </div>
+  <div id="forest" style="position:absolute;left:120px;top:300px;width:1180px;height:680px"></div>
+  <div style="position:absolute;left:1400px;top:296px;width:400px">
+    <div class="note rv"><p class="label">Comparación justa</p>
+      <p class="body" style="font-size:26px">Cada partido contra el promedio de su propio equipo esa temporada, con las mismas canastas y triples, y teniendo en cuenta el nivel del rival.</p></div>
+    <div class="note rv" style="margin-top:26px"><p class="label">Cómo leerlo</p>
+      <p class="body" style="font-size:26px">Punto: cambio en la probabilidad de ganar si la medida sube una desviación estándar. Línea: intervalo del 95%.</p></div>
+    <div class="note rv" style="margin-top:26px"><p class="label">Un matiz</p>
+      <p class="body" style="font-size:26px">Repartir las asistencias por igual entre todas las parejas no ayuda: lo que ayuda son las conexiones.</p></div>
+  </div>
+  <div class="source"><span>Modelo lineal con efectos fijos de equipo-temporada, errores agrupados · 68,626 partidos de equipo</span><span class="pgnum"></span></div>
+  <aside class="notes">Aquí está el resultado central. Para quitar el efecto del talento comparamos a cada equipo consigo mismo: sus partidos de la misma temporada, a igualdad de canastas y triples y teniendo en cuenta el nivel del rival. Los partidos con más canastas asistidas, más conexiones y más pases de ida y vuelta se ganan más a menudo. El peso del creador principal ya no importa: lo que veíamos entre equipos era el talento. Depender de un solo anotador se asocia a ganar un poco menos. Matiz honesto: repartir exactamente por igual entre todas las parejas tampoco ayuda.</aside>
+</section>
+
+<!-- 12 · LA CIFRA CLAVE ================================================== -->
+<section class="slide dark" id="s-key" data-title="La cifra clave">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>La cifra clave</span></div>
+  <p class="kicker rv" style="position:absolute;left:120px;top:150px">La cifra clave</p>
+  <div class="rv" style="position:absolute;left:100px;top:250px;width:900px">
+    <p class="num leather" style="font-size:330px;line-height:.9;font-weight:500">+4.2<span style="font-size:120px;font-weight:400;margin-left:20px">pp</span></p>
+  </div>
+  <div style="position:absolute;left:1060px;top:300px;width:740px">
+    <p class="rv" style="font:italic 400 48px/1.25 var(--serif)">Mismo equipo, mismas canastas, mismos triples, rival de nivel parecido: los partidos con más canastas asistidas se ganan más a menudo.</p>
+    <div id="key-ci" class="rv" style="margin-top:56px;height:150px"></div>
+    <p class="body rv" style="margin-top:10px">Cambio en la probabilidad de ganar por cada desviación estándar extra de canastas asistidas.</p>
+  </div>
+  <div class="source"><span>68,626 partidos de equipo · 1996-97 a 2024-25</span><span class="pgnum"></span></div>
+  <aside class="notes">Si se quedan con una sola cifra, que sea esta. Cuando un equipo mueve el balón y anota más canastas asistidas que en su partido típico, gana con más frecuencia: unos cuatro puntos porcentuales más por cada desviación estándar, con el mismo número de canastas y de triples y teniendo en cuenta el nivel del rival. El intervalo de confianza es estrecho: de 3.8 a 4.6.</aside>
+</section>
+
+<!-- 13 · PLAYOFFS ======================================================== -->
+<section class="slide" id="s-playoffs" data-title="Playoffs">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Hallazgo extra · Playoffs</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 11 — Hallazgo extra · Playoffs</p>
+    <h2 class="headline rv">En playoffs, <em>el balón vuelve a la estrella</em></h2>
+  </div>
+  <div id="slope" style="position:absolute;left:120px;top:290px;width:1100px;height:700px"></div>
+  <div style="position:absolute;left:1340px;top:330px;width:460px">
+    <p class="num leather rv" style="font-size:200px;line-height:.9">78%</p>
+    <p class="body rv" style="margin-top:20px">de los <strong>453 equipos</strong> concentran más la creación en playoffs que en su temporada regular.</p>
+    <div class="note rv" style="margin-top:44px"><p class="label">En promedio</p>
+      <p class="body" style="font-size:26px">El mejor creador pasa de dar el <strong>27%</strong> al <strong>32%</strong> de las asistencias del equipo.</p></div>
+  </div>
+  <div class="source"><span>Mismo equipo y temporada · equipos con 60 asistencias o más en playoffs (≈3 partidos) · 1996-97 a 2024-25</span><span class="pgnum"></span></div>
+  <aside class="notes">Un hallazgo extra. Cada línea es un equipo: a la izquierda su temporada regular, a la derecha sus playoffs. En naranja, los que concentran más; en verde, los que concentran menos. El mejor creador pasa de dar el 27% de las asistencias al 32%, y el 78% de los 453 equipos concentran más el juego en playoffs. En los partidos decisivos, el balón vuelve a la estrella.</aside>
+</section>
+
+<!-- 14 · DUPLAS ========================================================== -->
+<section class="slide" id="s-duos" data-title="Las duplas">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Hallazgo extra · Las parejas</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 12 — Hallazgo extra · Las parejas</p>
+    <h2 class="headline rv">Las duplas que <em>más se han asistido</em></h2>
+    <p class="lede rv">Asistencias de un jugador a otro en temporada regular desde 1996-97. La barra marca las temporadas en que coincidieron.</p>
+  </div>
+  <div id="duos" style="position:absolute;left:120px;top:410px;width:1680px;height:580px"></div>
+  <div class="source"><span>En verde, duplas de los Warriors · Stockton y Malone jugaban juntos desde 1985: su cifra real es mayor</span><span class="pgnum"></span></div>
+  <aside class="notes">Con las mismas redes podemos ver las parejas históricas. Stockton a Malone encabeza la lista aun cuando solo tenemos sus últimas siete temporadas juntos. Parker a Duncan es la dupla más longeva, quince temporadas. Y dos de las diez son de los Warriors, en verde: Curry a Thompson y Green a Curry, coherente con su estilo coral.</aside>
+</section>
+
+<!-- 15 · LÍMITES ========================================================= -->
+<section class="slide tint" id="s-limits" data-title="Límites">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>Límites</span></div>
+  <div class="title-block">
+    <p class="kicker rv">§ 13 — Lo que no podemos afirmar</p>
+    <h2 class="headline rv">Tres límites <em>honestos</em></h2>
+  </div>
+  <div style="position:absolute;left:120px;top:440px;width:1680px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:72px">
+    <div class="rv" style="border-top:2px solid var(--ink);padding-top:24px">
+      <p class="num leather" style="font:italic 400 110px/1 var(--serif)">I</p>
+      <h3 style="font:500 42px/1.15 var(--serif);margin-top:28px">Asociación, no causa</h3>
+      <p class="body" style="margin-top:16px">Ir ganando puede cambiar cómo juega un equipo. Vemos que compartir y ganar van juntos, no que uno cause al otro.</p>
+    </div>
+    <div class="rv" style="border-top:2px solid var(--ink);padding-top:24px">
+      <p class="num leather" style="font:italic 400 110px/1 var(--serif)">II</p>
+      <h3 style="font:500 42px/1.15 var(--serif);margin-top:28px">Solo el último pase</h3>
+      <p class="body" style="margin-top:16px">Una asistencia registra el pase que termina en canasta. Los demás pases requieren datos de rastreo que no son públicos.</p>
+    </div>
+    <div class="rv" style="border-top:2px solid var(--ink);padding-top:24px">
+      <p class="num leather" style="font:italic 400 110px/1 var(--serif)">III</p>
+      <h3 style="font:500 42px/1.15 var(--serif);margin-top:28px">Desde 1996-97</h3>
+      <p class="body" style="margin-top:16px">El registro jugada por jugada empieza ahí. Carreras y duplas anteriores aparecen recortadas.</p>
+    </div>
+  </div>
+  <div class="source"><span>Detalle técnico completo en el informe del proyecto (docs/informe.pdf)</span><span class="pgnum"></span></div>
+  <aside class="notes">Tres límites. Primero, esto es asociación, no causalidad: puede que ir ganando haga que un equipo juegue más relajado y comparta más. Segundo, una asistencia solo captura el último pase antes de la canasta; para ver todos los pases harían falta datos de rastreo. Tercero, los datos empiezan en 1996-97.</aside>
+</section>
+
+<!-- 16 · CIERRE ========================================================== -->
+<section class="slide dark" id="s-close" data-title="En resumen">
+  <div class="runhead"><span>Redes de asistencias · NBA 1996–2025</span><span>En resumen</span></div>
+  <div class="title-block">
+    <p class="kicker rv">En resumen</p>
+    <h2 class="headline rv">Lo que nos dicen <em>36,668 partidos</em></h2>
+  </div>
+  <div style="position:absolute;left:120px;top:340px;width:1680px">
+    <div class="rv" style="display:grid;grid-template-columns:460px 1fr;column-gap:56px;align-items:center;border-top:1px solid #3A3D43;padding:30px 0">
+      <p class="num leather" style="font-size:112px;line-height:1">29→20%</p>
+      <div><p style="font:500 38px/1.2 var(--serif)">La liga reparte más.</p><p class="body" style="margin-top:8px">El mejor pasador de cada equipo da hoy una parte mucho menor de las asistencias que en los noventa.</p></div>
+    </div>
+    <div class="rv" style="display:grid;grid-template-columns:460px 1fr;column-gap:56px;align-items:center;border-top:1px solid #3A3D43;padding:30px 0">
+      <p class="num leather" style="font-size:112px;line-height:1">+4.2 pp</p>
+      <div><p style="font:500 38px/1.2 var(--serif)">Compartir se asocia a ganar.</p><p class="body" style="margin-top:8px">Dentro del mismo equipo, los partidos con más canastas asistidas se ganan más a menudo.</p></div>
+    </div>
+    <div class="rv" style="display:grid;grid-template-columns:460px 1fr;column-gap:56px;align-items:center;border-top:1px solid #3A3D43;border-bottom:1px solid #3A3D43;padding:30px 0">
+      <p class="num slate" style="font-size:112px;line-height:1">78%</p>
+      <div><p style="font:500 38px/1.2 var(--serif)">Pero en playoffs, manda la estrella.</p><p class="body" style="margin-top:8px">Casi 4 de cada 5 equipos concentran más el juego cuando más importa.</p></div>
+    </div>
+  </div>
+  <div class="source"><span><b>Gracias.</b> Código y reproducción: github.com/Leo-25-04/nba-assist-networks</span><span class="pgnum"></span></div>
+  <aside class="notes">Para cerrar, tres ideas. La liga reparte cada vez más el balón: el mejor pasador pasó de dar el 29% al 20% de las asistencias. Dentro de un mismo equipo, compartir el balón se asocia a ganar: unos cuatro puntos porcentuales más por desviación estándar de canastas asistidas. Y en playoffs, el balón vuelve a la estrella en casi cuatro de cada cinco equipos. Todo el código es reproducible en el repositorio. Gracias.</aside>
+</section>
+
+<div id="progress"></div>
+</div></div>
+
+<div id="chrome" aria-label="Controles de la presentación">
+  <button id="btn-prev" title="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+  <span id="counter">01 / 16</span>
+  <button id="btn-next" title="Siguiente (→ o espacio)" aria-label="Siguiente"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+  <button id="btn-notes" title="Notas del orador (N)" aria-label="Notas"><svg viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h6"/></svg></button>
+  <button id="btn-full" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+</div>
+<div id="help">→ / espacio: avanzar · ←: volver · F: pantalla completa · N: notas</div>
+<div id="notes"></div>
+
+<script src="assets/js/vendor/d3.min.js"></script>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/engine.js"></script>
+</body>
+</html>
